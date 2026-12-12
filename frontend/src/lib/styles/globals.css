@@ -1,0 +1,670 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+:root {
+    /* Color palette */
+    --dark-shadow: #1a1a22;
+    --light-shadow: #FFFFFF;
+    --main-color: #dfdfe9;
+    --header-color: #201f46;
+    --text-body: #6b6b6f;
+
+        /* For components */
+        --component-use: #896CF1;
+        --component-darker: #271375;
+
+    /* Font */
+    --header: 'Fredoka', sans-serif;
+    --body: 'Rubik', sans-serif;
+
+    /* Claymorphism */
+    --c-bg: var(--main-color);
+    --c-surface: #ebebf5;
+    --c-primary: var(--component-use);
+    --c-accent: #ffb454;
+    --c-text: var(--header-color);
+    --c-glow: #ffffff;
+    --c-on-primary: #ffffff;
+    --c-on-accent: #1b1a33;
+}
+
+/* STANDARISASI HALAMAN */
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--main-color);
+}
+
+h1, h2, h3 {
+    font-family: var(--header);
+    color: var(--header-color);
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: 500;
+    line-height: 1.15;
+    margin-bottom: 10px;
+}
+
+h4 {
+    font-family: var(--body);
+}
+
+p {
+    color: var(--text-body);
+}
+
+body {
+    font-family: var(--body);
+}
+
+/* LAYOUT HELPER */
+.page {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    margin: 0px 30px;
+}
+
+.header-text {
+    margin-bottom: 40px;
+}
+
+.kumpulan {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.circle {
+    width: 300px;
+    height: 100px;
+    background-color: var(--main-color);
+    border-radius: 50px;
+    box-shadow: 6px 6px 15px color-mix(in srgb, var(--dark-shadow) 40%, transparent),
+                -6px -6px 15px color-mix(in srgb, var(--light-shadow) 70%, transparent);
+}
+
+.poligon-wrapper {
+    filter:
+        drop-shadow(5px 5px 12px color-mix(in srgb, var(--dark-shadow) 40%, transparent))
+        drop-shadow(-5px -5px 12px color-mix(in srgb, var(--light-shadow) 70%, transparent));
+    align-self: center;
+}
+
+.poligon {
+    width: 150px;
+    height: 130px;
+    background-color: var(--main-color);
+    
+
+    clip-path: polygon(
+        25% 0%,
+        75% 0%,
+        100% 50%,
+        75% 100%,
+        25% 100%,
+        0% 50%
+    );
+}
+
+button {
+    font-weight: 400;
+}
+
+.button-explore {
+    display: flex;
+}
+
+/* CLAYMORPHISM */
+/* Dasar clay */
+.clay {
+  --clay: var(--c-surface, var(--main-color));
+  --_dark: color-mix(in srgb, var(--clay) 50%, #000);
+  --_light: color-mix(in srgb, var(--clay) 30%, #fff);
+  --_glow: var(--c-glow, #fff);
+
+  background-color: var(--clay);
+  color: var(--c-text, var(--header-color));
+  border-radius: 1.75rem;
+  box-shadow:
+    10px 10px 24px color-mix(in srgb, var(--_dark) 45%, transparent),
+    -8px -8px 20px color-mix(in srgb, var(--_glow) 85%, transparent),
+    inset -6px -6px 14px color-mix(in srgb, var(--_dark) 40%, transparent),
+    inset 6px 6px 14px color-mix(in srgb, var(--_light) 90%, transparent);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+}
+
+/* Varian ukuran: lebih kecil (untuk tombol, badge, chip) */
+.clay-sm {
+  border-radius: 1.1rem;
+  box-shadow:
+    5px 5px 12px color-mix(in srgb, var(--_dark) 40%, transparent),
+    -4px -4px 10px color-mix(in srgb, var(--_glow) 80%, transparent),
+    inset -3px -3px 7px color-mix(in srgb, var(--_dark) 35%, transparent),
+    inset 3px 3px 7px color-mix(in srgb, var(--_light) 90%, transparent);
+}
+
+/* Varian "cekung/ditekan": dipakai untuk input & area statistik */
+.clay-inset {
+  box-shadow:
+    inset 6px 6px 14px color-mix(in srgb, var(--_dark) 55%, transparent),
+    inset -6px -6px 14px color-mix(in srgb, var(--_glow) 85%, transparent);
+}
+
+.clay-pill {
+  border-radius: 999px;
+}
+
+.clay-circle {
+  border-radius: 50%;
+}
+
+.clay-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* Varian warna: tinggal ganti sumber warnanya, bayangan ikut berubah */
+.clay-primary {
+  --clay: var(--c-primary, var(--component-use));
+  color: var(--c-on-primary, #fff);
+}
+
+.clay-accent {
+  --clay: var(--c-accent, #ffb454);
+  color: var(--c-on-accent, #201f46);
+}
+
+/* ---------- Tombol ---------- */
+.clay-btn {
+  border: 0;
+  cursor: pointer;
+  padding: 0.75rem 1.6rem;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 500;
+}
+.clay-btn:hover { transform: translateY(-2px); }
+.clay-btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 5px 5px 12px color-mix(in srgb, var(--_dark) 55%, transparent),
+    inset -5px -5px 12px color-mix(in srgb, var(--_glow) 70%, transparent);
+}
+.clay-btn:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--c-primary, var(--component-use)) 50%, transparent);
+  outline-offset: 3px;
+}
+
+/* ---------- Badge ---------- */
+.clay-badge {
+  display: inline-block;
+  padding: 0.25rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* ---------- Input ---------- */
+.clay-input {
+  --clay: color-mix(in srgb, var(--c-surface, var(--main-color)) 92%, #000);
+  width: 100%;
+  border: 0;
+  border-radius: 1.1rem;
+  padding: 0.85rem 1.1rem;
+  font: inherit;
+}
+.clay-input::placeholder {
+  color: color-mix(in srgb, var(--c-text, var(--header-color)) 45%, transparent);
+}
+.clay-input:focus {
+  outline: 3px solid color-mix(in srgb, var(--c-primary, var(--component-use)) 50%, transparent);
+  outline-offset: 2px;
+}
+
+/* Toggle (checkbox bergaya clay) */
+.clay-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  position: relative;
+  width: 3.4rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background-image: none;
+  cursor: pointer;
+}
+
+.clay-toggle::after {
+  content: '';
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--c-surface, #fff);
+  box-shadow:
+    3px 3px 7px color-mix(in srgb, var(--c-text, #000) 30%, transparent),
+    -2px -2px 5px color-mix(in srgb, var(--_glow) 80%, transparent);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.clay-toggle:checked {
+  --clay: color-mix(in srgb, var(--c-primary, var(--component-use)) 35%, var(--c-surface, var(--main-color)));
+  background-image: none;
+}
+
+.clay-toggle:checked::after {
+  transform: translateX(1.5rem);
+  background: var(--c-primary, var(--component-use));
+}
+
+.clay-toggle:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--c-primary, var(--component-use)) 50%, transparent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   HOME
+   Semua class diawali "home-" supaya tidak bentrok dengan halaman lain
+   (file CSS yang di-import itu berlaku global, bukan per komponen).
+   Class clay-* sendiri ada di globals.css.
+   ========================================================================== */
+
+/* ---------- Kerangka halaman ---------- */
+.home {
+  display: grid;
+  gap: 6rem;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem 5rem;
+}
+
+.home h2 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0;
+}
+
+/* Judul + deskripsi di atas tiap section */
+.home-head {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+.home-head p {
+  max-width: 36rem;
+  margin: 0;
+}
+
+/* Grid kartu: 3 kolom di layar lebar, otomatis turun jadi 2 / 1 kolom */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+  gap: 2rem;
+}
+
+.home-center {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+/* ==========================================================================
+   1. HERO
+   ========================================================================== */
+.home-hero {
+  display: grid;
+  gap: 3.5rem;
+  align-items: center;
+  text-align: center;
+}
+
+.home-hero-copy {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+}
+
+.home-hero h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+}
+.home-mark {
+  color: var(--component-use);
+}
+
+.home-lead {
+  max-width: 34rem;
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.home-meta {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 64rem) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    text-align: left;
+  }
+  .home-hero-copy {
+    justify-items: start;
+  }
+  .home-actions {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- Playground ---------- */
+.home-play {
+  position: relative;
+}
+
+.home-stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.75rem;
+  border-radius: 2rem;
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  text-align: left;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--c-text) 8%, transparent);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* teks di dalam stage mengikuti warna tema, bukan warna global */
+.home-stage h3,
+.home-stage p {
+  margin: 0;
+  color: inherit;
+}
+.home-stage p {
+  opacity: 0.75;
+}
+
+.home-demo {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+
+.home-demo-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.home-demo-title {
+  flex: 1;
+  min-width: 0;
+}
+.home-avatar {
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  font-size: 1.4rem;
+}
+
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+}
+.home-stat {
+  display: grid;
+  padding: 0.7rem 0.3rem;
+  text-align: center;
+}
+.home-stat strong {
+  font-family: var(--header);
+  font-size: 1.3rem;
+}
+.home-stat span {
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.home-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.home-demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+}
+
+.home-hint {
+  font-size: 0.85rem;
+}
+
+.home-chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+  gap: 0.9rem;
+}
+.home-chip {
+  display: flex;
+  height: 2.2rem;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+.home-chip span {
+  flex: 1;
+}
+.home-chip:hover {
+  transform: translateY(-2px);
+}
+.home-chip[aria-pressed='true'] {
+  outline: 3px solid var(--c-primary);
+  outline-offset: 3px;
+}
+
+/* Bulatan dekoratif di pojok stage */
+.home-orb {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+.home-orb-1 {
+  top: -1.6rem;
+  right: 1.2rem;
+  width: 4.5rem;
+  height: 4.5rem;
+}
+.home-orb-2 {
+  bottom: -1.2rem;
+  left: -0.8rem;
+  width: 3.2rem;
+  height: 3.2rem;
+  animation-delay: -3s;
+}
+
+@keyframes home-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+/* animasi hanya untuk pengguna yang tidak mematikan animasi di perangkatnya */
+@media (prefers-reduced-motion: no-preference) {
+  .home-orb {
+    animation: home-float 6s ease-in-out infinite;
+  }
+}
+
+@media (max-width: 30rem) {
+  .home-stage {
+    padding: 1.1rem;
+  }
+  .home-demo {
+    padding: 1.1rem;
+  }
+}
+
+/* ==========================================================================
+   2. FITUR
+   ========================================================================== */
+.home-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 2rem;
+}
+
+.home-feature {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.75rem;
+  padding: 1.75rem;
+  text-align: left;
+  text-decoration: none;
+}
+.home-feature h3,
+.home-feature p {
+  margin: 0;
+}
+.home-icon {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  font-size: 1.5rem;
+}
+.home-more {
+  margin-top: 0.25rem;
+  font-weight: 500;
+  color: var(--component-use);
+}
+
+/* ==========================================================================
+   3. ANATOMI CLAY
+   ========================================================================== */
+.home-anatomy {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+@media (min-width: 64rem) {
+  .home-anatomy {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.home-anatomy-copy {
+  display: grid;
+  gap: 1rem;
+  text-align: left;
+}
+.home-anatomy-copy p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.home-layers {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 0.5rem;
+}
+.home-layer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+}
+.home-layer span {
+  display: grid;
+  line-height: 1.35;
+}
+.home-layer strong {
+  color: var(--header-color);
+}
+.home-layer small {
+  color: var(--text-body);
+  font-size: 0.85rem;
+}
+
+.home-note {
+  font-size: 0.9rem;
+}
+.home-note code {
+  font-size: 0.85em;
+  color: var(--component-darker);
+}
+
+/* Diawali .home-anatomy (2 class) supaya border-radius menang dari .clay di globals.css */
+.home-anatomy .home-anatomy-stage {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  padding: 2rem 1.5rem;
+  border-radius: 2rem;
+}
+
+.home-anatomy .home-blob {
+  display: grid;
+  place-items: center;
+  width: min(15rem, 100%);
+  aspect-ratio: 1.2;
+  border-radius: 2.2rem;
+  font-family: var(--header);
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.home-code {
+  width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--header-color);
+  white-space: pre;
+}
+
+/* ==========================================================================
+   5. CTA PENUTUP
+   ========================================================================== */
+.home-cta {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+}
+.home-cta p {
+  max-width: 30rem;
+  margin: 0;
+}

@@ -1,0 +1,28 @@
+.footer {
+    width: 100%;
+    padding: 24px 16px;
+    background-color: var(--header-color);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer p {
+    margin: 0;
+    text-align: center;
+    font-size: 14px;
+    color: var(--light-shadow);
+}
+
+.footer span {
+    font-weight: 600;
+    color: var(--light-shadow);
+}
+
+.navbar-logo {
+    font-family: var(--header);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--header-color);
+}

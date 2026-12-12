@@ -1,0 +1,91 @@
+/* CARD */
+.palette-card {
+  --palette-surface: #f7f7fc;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1rem;
+}
+
+.palette-card.clay {
+  --clay: var(--palette-surface);
+}
+
+/* Blok warna satu kesatuan */
+.palette-card .palette-swatches {
+  --clay: var(--palette-surface);
+  position: relative;
+  display: flex;
+  height: 10rem;
+  overflow: hidden; /* sudut membulat memotong warna paling kiri & kanan */
+  border-radius: 1.4rem;
+}
+
+.palette-swatches::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 6px 6px 14px rgb(255 255 255 / 0.45),
+    inset -6px -6px 14px rgb(0 0 0 / 0.22);
+}
+
+.palette-swatch {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 0.5rem;
+  border: 0;
+  cursor: pointer;
+  transition: flex 0.2s ease;
+}
+.palette-swatch:hover,
+.palette-swatch:focus-visible {
+  flex: 1.6;
+}
+.palette-swatch:focus-visible {
+  outline: 3px solid rgb(255 255 255 / 0.9);
+  outline-offset: -5px;
+}
+
+/* Label hex */
+.palette-hex {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #1b1a33;
+  background: color-mix(in srgb, var(--light-shadow) 80%, transparent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.palette-swatch:hover .palette-hex,
+.palette-swatch:focus-visible .palette-hex,
+.palette-swatch.copied .palette-hex {
+  opacity: 1;
+}
+
+/* Info */
+.palette-info {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0 0.75rem 0.5rem;
+}
+.palette-occasions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}

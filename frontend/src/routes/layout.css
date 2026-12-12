@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@plugin "flowbite/plugin";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Flowbite Svelte */
+@source "../../node_modules/flowbite-svelte/dist";
+@source "../../node_modules/flowbite-svelte-icons/dist";

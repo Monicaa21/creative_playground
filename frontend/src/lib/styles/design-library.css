@@ -1,0 +1,87 @@
+.tcard {
+  display: block;
+  padding: 0.8rem;
+  text-decoration: none;
+  text-align: left;
+}
+  
+.tcard:hover {
+  transform: translateY(-4px);
+}
+  
+.thumb {
+  height: 16rem;
+  overflow: hidden;
+  border-radius: 1.3rem;
+}
+  
+.thumb-inner {
+  width: 166.667%;
+  transform: scale(0.6);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+  
+.body {
+  padding: 1rem 0.6rem 0.4rem;
+  display: grid;
+  gap: 0.5rem;
+}
+  
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+  
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--component-use);
+}
+  
+/* Kanvas template */
+.tpl {
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--body);
+  padding: 2rem;
+  border-radius: 2rem;
+  text-align: left;
+  line-height: 1.5;
+  container-type: inline-size; /* template bisa responsif terhadap lebarnya sendiri */
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.tpl h1,
+.tpl h2,
+.tpl h3,
+.tpl h4,
+.tpl p {
+  color: inherit;
+  margin: 0;
+}
+.tpl h1,
+.tpl h2,
+.tpl h3 {
+  font-family: var(--header);
+  font-weight: 600;
+  line-height: 1.15;
+}
+.tpl h1 { font-size: 2.6rem; }
+.tpl h2 { font-size: 1.7rem; }
+.tpl h3 { font-size: 1.2rem; }
+.tpl .muted { opacity: 0.72; }
+
+@container (max-width: 34rem) {
+  .tpl h1 {
+    font-size: 2rem;
+  }
+
+  .tpl-hide-sm {
+    display: none !important;
+  }
+}
