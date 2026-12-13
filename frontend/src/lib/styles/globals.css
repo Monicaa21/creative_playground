@@ -80,38 +80,6 @@ body {
     gap: 20px;
 }
 
-.circle {
-    width: 300px;
-    height: 100px;
-    background-color: var(--main-color);
-    border-radius: 50px;
-    box-shadow: 6px 6px 15px color-mix(in srgb, var(--dark-shadow) 40%, transparent),
-                -6px -6px 15px color-mix(in srgb, var(--light-shadow) 70%, transparent);
-}
-
-.poligon-wrapper {
-    filter:
-        drop-shadow(5px 5px 12px color-mix(in srgb, var(--dark-shadow) 40%, transparent))
-        drop-shadow(-5px -5px 12px color-mix(in srgb, var(--light-shadow) 70%, transparent));
-    align-self: center;
-}
-
-.poligon {
-    width: 150px;
-    height: 130px;
-    background-color: var(--main-color);
-    
-
-    clip-path: polygon(
-        25% 0%,
-        75% 0%,
-        100% 50%,
-        75% 100%,
-        25% 100%,
-        0% 50%
-    );
-}
-
 button {
     font-weight: 400;
 }
@@ -200,7 +168,7 @@ button {
   outline-offset: 3px;
 }
 
-/* ---------- Badge ---------- */
+/* Badge */
 .clay-badge {
   display: inline-block;
   padding: 0.25rem 0.9rem;
@@ -208,7 +176,7 @@ button {
   font-weight: 500;
 }
 
-/* ---------- Input ---------- */
+/* Input */
 .clay-input {
   --clay: color-mix(in srgb, var(--c-surface, var(--main-color)) 92%, #000);
   width: 100%;
@@ -270,14 +238,7 @@ button {
   outline-offset: 3px;
 }
 
-/* ==========================================================================
-   HOME
-   Semua class diawali "home-" supaya tidak bentrok dengan halaman lain
-   (file CSS yang di-import itu berlaku global, bukan per komponen).
-   Class clay-* sendiri ada di globals.css.
-   ========================================================================== */
-
-/* ---------- Kerangka halaman ---------- */
+/* Kerangka halaman */
 .home {
   display: grid;
   gap: 6rem;
@@ -319,9 +280,7 @@ button {
   margin-top: 2.5rem;
 }
 
-/* ==========================================================================
-   1. HERO
-   ========================================================================== */
+/* HERO */
 .home-hero {
   display: grid;
   gap: 3.5rem;
@@ -518,25 +477,8 @@ button {
     transform: translateY(-12px);
   }
 }
-/* animasi hanya untuk pengguna yang tidak mematikan animasi di perangkatnya */
-@media (prefers-reduced-motion: no-preference) {
-  .home-orb {
-    animation: home-float 6s ease-in-out infinite;
-  }
-}
 
-@media (max-width: 30rem) {
-  .home-stage {
-    padding: 1.1rem;
-  }
-  .home-demo {
-    padding: 1.1rem;
-  }
-}
-
-/* ==========================================================================
-   2. FITUR
-   ========================================================================== */
+/* FITUR */
 .home-features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
@@ -569,18 +511,11 @@ button {
   color: var(--component-use);
 }
 
-/* ==========================================================================
-   3. ANATOMI CLAY
-   ========================================================================== */
+/* ANATOMI CLAY */
 .home-anatomy {
   display: grid;
   gap: 2.5rem;
   align-items: center;
-}
-@media (min-width: 64rem) {
-  .home-anatomy {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
 }
 
 .home-anatomy-copy {
@@ -654,9 +589,7 @@ button {
   white-space: pre;
 }
 
-/* ==========================================================================
-   5. CTA PENUTUP
-   ========================================================================== */
+/* CTA */
 .home-cta {
   display: grid;
   justify-items: center;
@@ -667,4 +600,32 @@ button {
 .home-cta p {
   max-width: 30rem;
   margin: 0;
+}
+
+.a-regist {
+  color: var(--component-use);
+  text-decoration: underline;
+}
+
+/* BREAKPOINT */
+@media (min-width: 64rem) {
+  .home-anatomy {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* animasi hanya untuk pengguna yang tidak mematikan animasi di perangkatnya */
+@media (prefers-reduced-motion: no-preference) {
+  .home-orb {
+    animation: home-float 6s ease-in-out infinite;
+  }
+}
+
+@media (max-width: 30rem) {
+  .home-stage {
+    padding: 1.1rem;
+  }
+  .home-demo {
+    padding: 1.1rem;
+  }
 }

@@ -4,7 +4,7 @@
   import { paletteToTheme, themeVars } from '../design-library/theme';
   import { templates } from '../design-library/templates';
 
-  // Warna bawaan K-Craft (sama dengan :root di globals.css)
+  // Warna bawaan K-Craft
   const brand: ThemeColors = {
     bg: '#dfdfe9',
     surface: '#ebebf5',

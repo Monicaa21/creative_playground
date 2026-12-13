@@ -1,14 +1,22 @@
 <script lang="ts">
   import { Navbar, NavBrand, NavHamburger, NavUl, NavLi } from 'flowbite-svelte';
+  import { goto } from '$app/navigation';
+  import { resolve } from '$app/paths';
+  import { auth } from '#lib/auth.svelte.ts';
   import '../styles/NavbarFooter.css';
+
+  async function handleLogout(e: MouseEvent) {
+    e.preventDefault();
+    try {
+      await auth.logout();
+    } catch {
+      // tidak apa-apa: auth.logout() tetap mengosongkan user di frontend
+    }
+    await goto(resolve('/login'));
+  }
 </script>
 
 <Navbar>
-  <!-- <NavBrand href="/"> -->
-    <!-- <img src="/images/flowbite-svelte-icon-logo.svg" class="me-3 h-6 sm:h-9" alt="Flowbite Logo" /> -->
-    <!-- <span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white">Flowbite</span> -->
-  <!-- </NavBrand> -->
-
   <NavBrand href="/">
     <span class="navbar-logo">☁️ K-Craft</span>
   </NavBrand>
@@ -19,5 +27,12 @@
     <NavLi href="/color-studio">Color Studio</NavLi>
     <NavLi href="/design-library">Design Library</NavLi>
     <NavLi href="/my-creation">My Creation</NavLi>
+    {#if auth.loaded}
+      {#if auth.user}
+        <NavLi href="/login" onclick={handleLogout}>Log Out</NavLi>
+      {:else}
+        <NavLi href="/login">Log In</NavLi>
+      {/if}
+    {/if}
   </NavUl>
 </Navbar>

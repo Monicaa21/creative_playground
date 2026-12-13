@@ -87,7 +87,7 @@
           {#if feature.soon}
             <span class="clay clay-sm clay-pill clay-accent clay-badge">Coming soon</span>
           {:else}
-            <span class="home-more">Open →</span>
+            <span class="clay clay-btn clay-primary">Open</span>
           {/if}
         </a>
       {/each}
@@ -120,7 +120,7 @@
     </div>
   </section>
 
-  <!-- 5. CTA -->
+  <!-- CTA -->
   <section class="home-cta clay">
     <h2>Ready to craft your own?</h2>
     <p>Pick a palette, recolor a template, and make it yours.</p>
