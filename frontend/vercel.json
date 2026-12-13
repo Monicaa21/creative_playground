@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://k-craft-5c913.containers.snapdeploy.app/:path*"
+    }
+  ]
+}
