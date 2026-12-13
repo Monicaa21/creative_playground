@@ -31,6 +31,7 @@
     margin-inline: auto;
     padding: 2rem;
     text-align: center;
+    padding: clamp(1.25rem, 5vw, 2rem);
   }
 
   .pc-avatar {
@@ -71,8 +72,10 @@
     opacity: 0.7;
   }
   
-    .pc-actions {
+  .pc-actions {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 1rem;
   }
 </style>
