@@ -42,3 +42,8 @@
     color: var(--light-shadow);
 }
 
+@media (max-width: 35rem) {
+  .footer {
+    padding: 20px 16px;
+  }
+}
