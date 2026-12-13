@@ -29,7 +29,7 @@
 
   <div class="lg-head">
     <h2>Welcome back!</h2>
-    <p class="muted">Log in to continue learning design</p>
+    <p class="muted">Log in to acess all features on k-craft</p>
   </div>
 
   <label class="lg-field">

@@ -61,7 +61,7 @@
     <p class="muted">Loading...</p>
   {:else if !auth.user}
     <div class="clay empty">
-      <p>Login dulu untuk melihat desain yang kamu simpan.</p>
+      <p>Log in first to view your saved designs.</p>
       <a class="clay clay-sm clay-btn clay-primary" href={resolve('/login')}>Log In</a>
     </div>
   {:else if error}
