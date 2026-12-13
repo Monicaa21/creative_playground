@@ -27,7 +27,7 @@
   }
 </script>
 
-<form class="lg clay mb-10" onsubmit={submit}>
+<form class="lg clay w-[calc(100%-2rem)] mx-auto mb-8 mt-4" onsubmit={submit}>
   <div class="lg-logo clay clay-circle clay-accent">🐣</div>
 
   <div class="lg-head">
@@ -76,7 +76,6 @@
     display: grid;
     gap: 1.1rem;
     max-width: 24rem;
-    margin-inline: auto;
     padding: 2rem;
   }
 

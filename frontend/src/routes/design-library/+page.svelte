@@ -9,7 +9,7 @@
     <p>Choose a mini template, then color it yourself in a claymorphism style</p>
   </div>
 
-  <div class="grid-cols-[repeat(auto-fit,minmax(min(20rem,100%),24rem))] justify-center gap-8 p-2 sm:p-6">
+  <div class="mx-auto grid w-full max-w-6xl grid-cols-[repeat(auto-fit,minmax(min(100%,28rem),1fr))] gap-x-8 gap-y-8 p-2 sm:p-6">
     {#each templates as template (template.id)}
       <TemplateCard {template} />
     {/each}
