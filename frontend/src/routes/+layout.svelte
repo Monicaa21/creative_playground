@@ -6,7 +6,6 @@
     import './layout.css';
     import '#lib/styles/globals.css';
 
-    import favicon from '#lib/assets/favicon.svg';
     import Navbar from '#lib/components/Navbar.svelte';
     import Footer from '#lib/components/Footer.svelte';
 
@@ -15,7 +14,10 @@
 </script>
 
 <svelte:head>
-    <link rel="icon" href={favicon} />
+    <link rel="icon" 
+        href="/images/claymorphism.webp"
+        type="image/webp"
+    />
 </svelte:head>
 
 <div class="app-container">

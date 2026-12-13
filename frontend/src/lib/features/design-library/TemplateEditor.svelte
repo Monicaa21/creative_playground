@@ -9,39 +9,85 @@
   import { contrastRatio, paletteToTheme, slots, themeToCss } from './theme';
   import '../../styles/design-library.css';
 
-  let { template }: { template: Template } = $props();
+  let {
+    template,
+    favoriteId: initialFavoriteId = null,
+    initialColors = null
+  }: {
+    template: Template;
+    favoriteId?: string | null;
+    initialColors?: ThemeColors | null;
+  } = $props();
 
-  const startColors = (): ThemeColors => ({ ...template.defaults });
+  // Menyimpan ID favorite yang sedang diedit
+  let currentFavoriteId = $state(initialFavoriteId);
+
+  // Menggunakan warna tersimpan jika tersedia
+  const startColors = (): ThemeColors => ({
+    ...(initialColors ?? template.defaults)
+  });
 
   let colors = $state<ThemeColors>(startColors());
+
   let copied = $state(false);
 
     // Save ke backend (tabel favorites)
   let popCount = $state(0);
   let saving = $state(false);
   let saveError = $state('');
-  let savedSnapshot = $state(''); // warna terakhir yang berhasil disimpan
+  let savedSnapshot = $state(
+    initialColors ? JSON.stringify(initialColors) : ''
+  );
 
   // tombol "Saved!" hanya selama warna masih sama persis dengan yang tersimpan
   const isSaved = $derived(savedSnapshot !== '' && savedSnapshot === JSON.stringify(colors));
 
+  
   async function saveDesign() {
     if (saving || isSaved) return;
+
     saving = true;
     saveError = '';
+
     try {
-      await api('/favorites', {
-        method: 'POST',
-        body: { templateId: template.id, name: template.name, colors: { ...colors } }
-      });
+      const body = {
+        templateId: template.id,
+        name: template.name,
+        colors: { ...colors }
+      };
+
+      if (currentFavoriteId) {
+        // Jika membuka desain dari Favorite,
+        // perbarui data yang sudah ada.
+        await api(`/favorites/${currentFavoriteId}`, {
+          method: 'PATCH',
+          body
+        });
+      } else {
+        // Jika membuka template baru,
+        // buat Favorite baru.
+        const result = await api<{ id: string }>('/favorites', {
+          method: 'POST',
+          body
+        });
+
+        // Simpan ID favorite yang baru dibuat.
+        currentFavoriteId = result.id;
+      }
+
       savedSnapshot = JSON.stringify(colors);
       popCount += 1;
+
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
-        await goto(resolve('/login')); // belum login -> arahkan ke halaman login
+        await goto(resolve('/login'));
         return;
       }
-      saveError = err instanceof Error ? err.message : 'Gagal menyimpan desain';
+
+      saveError = err instanceof Error
+        ? err.message
+        : 'Gagal menyimpan desain';
+
     } finally {
       saving = false;
     }
@@ -185,7 +231,7 @@
       {/if}
 
       <details>
-        <summary>Show CSS</summary>
+        <summary>Show CSS color</summary>
         <pre>{css}</pre>
       </details>
 

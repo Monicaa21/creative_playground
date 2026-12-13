@@ -1,8 +1,8 @@
 <script lang="ts">
   const plans = [
-    { name: 'Starter', price: 'Gratis', unit: '', featured: false, cta: 'Coba dulu',
+    { name: 'Starter', price: 'Gratis', unit: '', featured: false, cta: 'Trial',
       features: ['3 template', 'Palette dasar', 'Komunitas'] },
-    { name: 'Pro', price: '49rb', unit: '/month', featured: true, cta: 'Pilih Pro',
+    { name: 'Pro', price: '49rb', unit: '/month', featured: true, cta: 'Choose Pro',
       features: ['Semua template', 'Semua palette', 'Ekspor CSS', 'Prioritas bantuan'] },
     { name: 'Team', price: '129rb', unit: '/month', featured: false, cta: 'Contact Us',
       features: ['Sampai 10 anggota', 'Library bersama', 'Semua fitur Pro'] }

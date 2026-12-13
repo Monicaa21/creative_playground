@@ -18,7 +18,14 @@
 
 <Navbar>
   <NavBrand href="/">
-    <span class="navbar-logo">☁️ K-Craft</span>
+    <span class="navbar-brand">
+      <img
+        src="/images/claymorphism.webp"
+        alt="K-Craft Logo"
+        class="navbar-logo"
+      />
+      <span class="navbar-brand-name">K-Craft</span>
+    </span>
   </NavBrand>
   
   <NavHamburger />

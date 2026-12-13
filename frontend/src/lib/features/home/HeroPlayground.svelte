@@ -64,6 +64,7 @@
       <div class="home-demo-actions">
         <button type="button" class="clay clay-btn clay-primary">Looks good</button>
         <button type="button" class="clay clay-btn">Not yet</button>
+        <p class="home-hint">button is for demo purposes only</p>
       </div>
     </div>
 
