@@ -18,7 +18,7 @@
 
   <div class="lg-row">
     <label class="lg-remember">
-      <input class="clay clay-inset clay-toggle" type="checkbox" checked />
+      <input class="clay clay-inset clay-toggle" type="checkbox" />
       <span>Remember me</span>
     </label>
     <span class="lg-link">Forgot password?</span>

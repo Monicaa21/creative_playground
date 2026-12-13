@@ -104,7 +104,7 @@
 
             <div class="row-actions">
               {#if tpl}
-                <a class="clay clay-sm clay-btn" href={resolve('/design-library/[id]', { id: item.templateId })}>
+                <a class="clay clay-sm clay-btn" href={`${resolve('/design-library/[id]', { id: item.templateId })}?favoriteId=${encodeURIComponent(item.id)}`}>
                   Buka template
                 </a>
               {/if}

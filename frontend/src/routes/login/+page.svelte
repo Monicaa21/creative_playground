@@ -34,17 +34,17 @@
 
   <label class="lg-field">
     <span>Email</span>
-    <input class="clay clay-inset clay-input" type="email" placeholder="Ex: monica@gmail.com" />
+    <input class="clay clay-inset clay-input" type="email" placeholder="Ex: monica@gmail.com"  bind:value={email} required />
   </label>
 
   <label class="lg-field">
     <span>Password</span>
-    <input class="clay clay-inset clay-input" type="password" placeholder="••••••••" />
+    <input class="clay clay-inset clay-input" type="password" placeholder="••••••••" bind:value={password} required />
   </label>
 
   <div class="lg-row">
     <label class="lg-remember">
-      <input class="clay clay-inset clay-toggle" type="checkbox" checked />
+      <input class="clay clay-inset clay-toggle" type="checkbox" bind:checked={remember} />
       <span>Remember me</span>
     </label>
     <span class="lg-link">Forgot password?</span>

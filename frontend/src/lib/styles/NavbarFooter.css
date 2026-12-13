@@ -1,3 +1,25 @@
+/* NAVBAR */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.navbar-logo {
+    width: 48px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
+}
+
+.navbar-brand-name {
+    font-family: var(--header);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--header-color);
+}
+
+/* FOOTER */
 .footer {
     width: 100%;
     padding: 24px 16px;
@@ -20,9 +42,3 @@
     color: var(--light-shadow);
 }
 
-.navbar-logo {
-    font-family: var(--header);
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--header-color);
-}
