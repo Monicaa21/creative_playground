@@ -40,7 +40,7 @@
     gap: 1.1rem;
     max-width: 24rem;
     margin-inline: auto;
-    padding: 2rem;
+    padding: clamp(1.25rem, 5vw, 2rem);
   }
 
   .lg-logo {
@@ -71,6 +71,7 @@
     justify-content: space-between;
     gap: 1rem;
     font-size: 0.85rem;
+    flex-wrap: wrap;
   }
   
   .lg-remember {

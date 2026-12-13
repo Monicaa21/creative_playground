@@ -280,6 +280,28 @@ pre {
   }
 }
 
+.workspace {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.stage,
+.panel,
+.slot-text {
+  min-width: 0;
+}
+
+.palettes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.actions {
+  flex-wrap: wrap;
+}
+
+.actions > button {
+  flex: 1 1 auto;
+}
+
 /* BREAKPOINT */
 @media (min-width: 1024px) {
   .workspace {
@@ -300,5 +322,22 @@ pre {
 
   .tpl-hide-sm {
     display: none !important;
+  }
+}
+
+@media (max-width: 30rem) {
+  .tpl {
+    padding: 1rem;
+    border-radius: 1.5rem;
+  }
+
+  .panel {
+    padding: 1.1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) 21rem;
   }
 }
