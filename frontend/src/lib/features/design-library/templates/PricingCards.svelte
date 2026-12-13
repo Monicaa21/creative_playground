@@ -13,7 +13,7 @@
   <header class="pr-head">
     <span class="clay clay-sm clay-pill clay-accent clay-badge">Price</span>
     <h2>Pilih paket yang pas</h2>
-    <p class="muted">Tanpa biaya tersembunyi, janji.</p>
+    <p class="muted">No hidden fees</p>
   </header>
 
   <div class="pr-grid">

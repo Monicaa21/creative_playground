@@ -8,7 +8,7 @@
 
   <label class="lg-field">
     <span>Email</span>
-    <input class="clay clay-inset clay-input" type="email" placeholder="kamu@email.com" />
+    <input class="clay clay-inset clay-input" type="email" placeholder="Ex: monica@gmail.com" />
   </label>
 
   <label class="lg-field">

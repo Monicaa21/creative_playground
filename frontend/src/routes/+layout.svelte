@@ -1,4 +1,6 @@
 <script lang="ts">
+    import { onMount } from 'svelte';
+    import { auth } from '#lib/auth.svelte.ts';
     import type { LayoutProps } from './$types';
 
     import './layout.css';
@@ -9,6 +11,7 @@
     import Footer from '#lib/components/Footer.svelte';
 
     let { children }: LayoutProps = $props();
+    onMount(() => auth.load());
 </script>
 
 <svelte:head>
