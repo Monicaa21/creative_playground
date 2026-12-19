@@ -29,7 +29,7 @@
   </NavBrand>
   
   <NavHamburger />
-  <NavUl>
+  <NavUl ulClass="gap-6">
     <NavLi href="/">Home</NavLi>
     <NavLi href="/color-studio">Color Studio</NavLi>
     <NavLi href="/design-library">Design Library</NavLi>
